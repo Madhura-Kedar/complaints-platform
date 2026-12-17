@@ -1,24 +1,23 @@
+# Dashboard
+streamlit
+plotly
+matplotlib
+seaborn
+
 # Data and database
 pandas
 numpy
 sqlalchemy
 psycopg2-binary
 python-dotenv
+pyarrow
 
 # Modeling
 scikit-learn
 xgboost
 shap
+scipy
 joblib
 
-# Forecasting
-prophet
-
-# Dashboard
-streamlit
-plotly
-
-# Notebooks
-ipykernel
-matplotlib
-seaborn
+# LLM assistant
+google-genai
