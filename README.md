@@ -4,7 +4,6 @@ A system that reads customer complaints sent to banks and fintechs, routes each 
 
 Built on **33,041 real complaints** from the CFPB Consumer Complaint Database (May 2018 to April 2021).
 
-![Dashboard](docs/screenshots/dashboard.png)
 
 ## The problem
 
