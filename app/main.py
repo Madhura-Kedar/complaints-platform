@@ -7,12 +7,14 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-st.set_page_config(page_title="Complaint Intelligence", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Complaint Intelligence", page_icon="📊",
+                   layout="wide", initial_sidebar_state="collapsed")
 
-PALETTE = ["#4F46E5", "#06B6D4", "#F59E0B", "#10B981", "#EF4444",
+PALETTE = ["#1D4ED8", "#06B6D4", "#F59E0B", "#10B981", "#EF4444",
            "#8B5CF6", "#EC4899", "#64748B"]
 px.defaults.template = "plotly_white"
 px.defaults.color_discrete_sequence = PALETTE
+CHART_MARGIN = dict(l=10, r=10, t=50, b=10)
 
 # ---------- Styling ----------
 st.markdown("""
@@ -30,6 +32,17 @@ st.markdown("""
 .kpi .sub {font-size: .8rem; color: #64748B;}
 .up {color: #EF4444;} .down {color: #10B981;}
 div[data-testid="stTabs"] button {font-weight: 600;}
+@media (max-width: 768px) {
+  .block-container {padding: 1rem 0.8rem !important;}
+  .hero {padding: 1rem 1.1rem; border-radius: 12px;}
+  .hero h1 {font-size: 1.3rem;}
+  .hero p {font-size: .85rem;}
+  .kpi {padding: .7rem .9rem; margin-bottom: .6rem;}
+  .kpi .value {font-size: 1.15rem;}
+  div[data-testid="stTabs"] button {padding: .4rem .5rem; font-size: .85rem;}
+  div[data-testid="stHorizontalBlock"] {flex-wrap: wrap; gap: .5rem;}
+  div[data-testid="stColumn"] {min-width: 45% !important;}
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -126,7 +139,8 @@ with tab1:
     fig.add_scatter(x=monthly["date_received"], y=monthly["3-month avg"],
                     mode="lines", name="3-month avg",
                     line=dict(color="#F59E0B", width=3))
-    fig.update_layout(legend=dict(orientation="h", y=1.1), xaxis_title=None)
+    fig.update_layout(legend=dict(orientation="h", y=1.15), xaxis_title=None,
+                      height=340, margin=CHART_MARGIN)
     st.plotly_chart(fig, width="stretch")
 
     c1, c2 = st.columns(2)
@@ -134,7 +148,8 @@ with tab1:
     by_product.columns = ["product", "complaints"]
     donut = px.pie(by_product, names="product", values="complaints", hole=0.55,
                    title="Share by product")
-    donut.update_layout(legend=dict(font=dict(size=10)))
+    donut.update_layout(legend=dict(orientation="h", y=-0.2, font=dict(size=10)),
+                        height=420, margin=CHART_MARGIN)
     c1.plotly_chart(donut, width="stretch")
 
     relief = (f.groupby("product")["got_relief"].mean().sort_values()
@@ -143,6 +158,7 @@ with tab1:
                  title="Monetary relief rate by product",
                  labels={"got_relief": "Relief rate", "product": ""})
     bar.update_xaxes(tickformat=".0%")
+    bar.update_layout(height=420, margin=CHART_MARGIN)
     c2.plotly_chart(bar, width="stretch")
 
 with tab2:
@@ -151,7 +167,8 @@ with tab2:
     fig = px.bar(top_co, x="complaints", y="company", orientation="h",
                  title="Top 10 companies by complaints",
                  labels={"company": ""})
-    fig.update_layout(yaxis={"categoryorder": "total ascending"})
+    fig.update_layout(yaxis={"categoryorder": "total ascending"},
+                      height=400, margin=CHART_MARGIN)
     st.plotly_chart(fig, width="stretch")
 
     st.subheader("Company scorecard")
@@ -162,7 +179,7 @@ with tab2:
            .sort_values("complaints", ascending=False)
            .head(25).reset_index())
     st.dataframe(
-        tbl, hide_index=True, width="stretch",
+        tbl, hide_index=True, width="stretch", height=420,
         column_config={
             "company": "Company",
             "complaints": st.column_config.ProgressColumn(
@@ -177,22 +194,23 @@ with tab3:
     by_state = f[f["state"] != "Unknown"]["state"].value_counts().reset_index()
     by_state.columns = ["state", "complaints"]
     m1, m2 = st.columns([2, 1])
-    m1.plotly_chart(
-        px.choropleth(by_state, locations="state", locationmode="USA-states",
-                      color="complaints", scope="usa",
-                      color_continuous_scale="Blues",
-                      title="Complaints by state"),
-        width="stretch")
+    map_fig = px.choropleth(by_state, locations="state", locationmode="USA-states",
+                            color="complaints", scope="usa",
+                            color_continuous_scale="Blues",
+                            title="Complaints by state")
+    map_fig.update_layout(height=380, margin=CHART_MARGIN)
+    m1.plotly_chart(map_fig, width="stretch")
     top_states = by_state.head(10)
     m2.plotly_chart(
         px.bar(top_states, x="complaints", y="state", orientation="h",
                title="Top 10 states", labels={"state": ""})
-        .update_layout(yaxis={"categoryorder": "total ascending"}),
+        .update_layout(yaxis={"categoryorder": "total ascending"},
+                       height=380, margin=CHART_MARGIN),
         width="stretch")
 
 with tab4:
     st.dataframe(f.sort_values("date_received", ascending=False).head(500),
-                 hide_index=True, width="stretch")
+                 hide_index=True, width="stretch", height=450)
     st.download_button("Download filtered data (CSV)",
                        f.to_csv(index=False).encode("utf-8"),
                        "complaints_filtered.csv", "text/csv")

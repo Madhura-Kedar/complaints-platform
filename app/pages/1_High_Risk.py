@@ -6,7 +6,8 @@ from sqlalchemy import create_engine, text
 from dotenv import load_dotenv
 
 load_dotenv()
-st.set_page_config(page_title="High Risk Complaints", page_icon="🚨", layout="wide")
+st.set_page_config(page_title="High Risk Complaints", page_icon="🚨", layout="wide",
+                   initial_sidebar_state="collapsed")
 st.title("🚨 High risk complaints")
 st.caption("Complaints most likely to end in monetary relief. Handle these first.")
 

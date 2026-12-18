@@ -6,7 +6,8 @@ import shap
 import streamlit as st
 import matplotlib.pyplot as plt
 
-st.set_page_config(page_title="Try it", page_icon="🧪", layout="wide")
+st.set_page_config(page_title="Try it", page_icon="🧪", layout="wide",
+                   initial_sidebar_state="collapsed")
 st.title("🧪 Try it: paste a complaint")
 
 

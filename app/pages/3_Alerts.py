@@ -6,7 +6,8 @@ from sqlalchemy import create_engine, text
 from dotenv import load_dotenv
 
 load_dotenv()
-st.set_page_config(page_title="Alerts", page_icon="⚠️", layout="wide")
+st.set_page_config(page_title="Alerts", page_icon="⚠️", layout="wide",
+                   initial_sidebar_state="collapsed")
 st.title("⚠️ Spike alerts")
 st.caption("A week is flagged when complaints exceed the expected level "
            "(mean of the previous 8 weeks + 3 standard deviations).")

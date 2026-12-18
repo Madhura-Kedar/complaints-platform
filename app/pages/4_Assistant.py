@@ -5,7 +5,8 @@ from assistant import ask
 
 MAX_QUESTIONS = 5
 
-st.set_page_config(page_title="Assistant", page_icon="💬", layout="wide")
+st.set_page_config(page_title="Assistant", page_icon="💬", layout="wide",
+                   initial_sidebar_state="collapsed")
 st.title("💬 Ask your data")
 st.caption("Plain English in, read-only SQL out. Only SELECT queries run. "
            f"Demo limit: {MAX_QUESTIONS} questions per session.")
