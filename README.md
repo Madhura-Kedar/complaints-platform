@@ -65,8 +65,6 @@ CFPB CSV -> cleaning (pandas) -> Supabase (PostgreSQL)
 - **Alerts:** weekly counts vs expected range, with spikes highlighted
 - **Assistant:** plain-English questions, results shown with the generated SQL
 
-![High risk](docs/screenshots/high_risk.png)
-![Alerts](docs/screenshots/alerts.png)
 ![SHAP summary](docs/screenshots/shap_summary.png)
 
 ## Key decisions
