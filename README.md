@@ -4,7 +4,8 @@ A system that reads customer complaints sent to banks and fintechs, routes each 
 
 Built on **33,041 real complaints** from the CFPB Consumer Complaint Database (May 2018 to April 2021).
 
-
+ live demo : https://complaints-intelligence.streamlit.app/
+ 
 ## The problem
 
 A bank receives thousands of complaints. Staff sort them by hand, urgent ones get buried, and a failing feature is noticed late. This project automates the sorting, prioritising and early-warning steps.
@@ -64,8 +65,6 @@ CFPB CSV -> cleaning (pandas) -> Supabase (PostgreSQL)
 - **Alerts:** weekly counts vs expected range, with spikes highlighted
 - **Assistant:** plain-English questions, results shown with the generated SQL
 
-![High risk](docs/screenshots/high_risk.png)
-![Alerts](docs/screenshots/alerts.png)
 ![SHAP summary](docs/screenshots/shap_summary.png)
 
 ## Key decisions
