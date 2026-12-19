@@ -12,11 +12,11 @@ st.set_page_config(page_title="Complaint Intelligence", page_icon="📊",
 
 PALETTE = ["#1D4ED8", "#06B6D4", "#F59E0B", "#10B981", "#EF4444",
            "#8B5CF6", "#EC4899", "#64748B"]
-px.defaults.template = "plotly_white"
-px.defaults.color_discrete_sequence = PALETTE
+px.defaults.template = "plotly_white" # gives white background
+px.defaults.color_discrete_sequence = PALETTE # when showing categories use this colors
 CHART_MARGIN = dict(l=10, r=10, t=50, b=10)
 
-# ---------- Styling ----------
+# Styling 
 st.markdown("""
 <style>
 .block-container {padding-top: 2rem; max-width: 1300px;}
@@ -90,6 +90,7 @@ states = st.sidebar.multiselect("State", sorted(df["state"].dropna().unique()))
 st.sidebar.caption("Sample of CFPB complaints, May 2018 to Apr 2021. "
                    "Counts are not national totals.")
 
+# filtering in sidebar
 f = df.copy()
 if len(date_range) == 2:
     f = f[(f["date_received"] >= pd.Timestamp(date_range[0])) &
@@ -178,17 +179,21 @@ with tab2:
            .query("complaints >= 30")
            .sort_values("complaints", ascending=False)
            .head(25).reset_index())
-    st.dataframe(
-        tbl, hide_index=True, width="stretch", height=420,
-        column_config={
-            "company": "Company",
-            "complaints": st.column_config.ProgressColumn(
-                "Complaints", min_value=0, max_value=int(tbl["complaints"].max()),
-                format="%d"),
-            "relief_rate": st.column_config.NumberColumn(
-                "Relief rate", format="percent"),
-        })
-    st.caption("Only companies with at least 30 complaints are shown.")
+    if tbl.empty:
+        st.info("No company has 30 or more complaints for the current filters.")
+    else:
+        st.dataframe(
+            tbl, hide_index=True, width="stretch", height=420,
+            column_config={
+                "company": "Company",
+                "complaints": st.column_config.ProgressColumn(
+                    "Complaints", min_value=0,
+                    max_value=int(tbl["complaints"].max()),
+                    format="%d"),
+                "relief_rate": st.column_config.NumberColumn(
+                    "Relief rate", format="percent"),
+            })
+        st.caption("Only companies with at least 30 complaints are shown.")
 
 with tab3:
     by_state = f[f["state"] != "Unknown"]["state"].value_counts().reset_index()
